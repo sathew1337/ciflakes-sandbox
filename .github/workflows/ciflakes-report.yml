@@ -12,7 +12,7 @@ jobs:
   report:
     runs-on: ubuntu-latest
     steps:
-      - uses: sathew1337/ciflakes@task-15-action
+      - uses: sathew1337/ciflakes@main
         with:
           mode: report
           days: 7
