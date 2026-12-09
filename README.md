@@ -25,3 +25,5 @@ npx ciflakes sathew1337/ciflakes-sandbox --days 1
 The badge above was made with `ciflakes sathew1337/ciflakes-sandbox --badge flaky.svg`: the share of job executions in the last 30 days that were flaky failures.
 
 MIT licensed.
+
+A pull request to try the ciflakes note on a random failure.
