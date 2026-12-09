@@ -1,5 +1,7 @@
 # ciflakes-sandbox
 
+![flaky CI](flaky.svg)
+
 Test data for [ciflakes](https://github.com/sathew1337/ciflakes). The failures in this repository are intentional.
 
 Every 30 minutes the `Flaky` workflow runs three jobs:
@@ -19,5 +21,7 @@ Try it:
 ```sh
 npx ciflakes sathew1337/ciflakes-sandbox --days 1
 ```
+
+The badge above was made with `ciflakes sathew1337/ciflakes-sandbox --badge flaky.svg`: the share of job executions in the last 30 days that were flaky failures.
 
 MIT licensed.
