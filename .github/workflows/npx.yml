@@ -1,0 +1,24 @@
+name: npx check
+
+# Runs the published ciflakes from npm on a fresh runner, the way a new
+# user would.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+
+jobs:
+  npx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: npx ciflakes@latest
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npx --yes ciflakes@latest --version
+          npx --yes ciflakes@latest sathew1337/ciflakes-sandbox --days 1
