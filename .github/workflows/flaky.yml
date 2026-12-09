@@ -1,0 +1,42 @@
+name: Flaky
+
+# Test data for ciflakes. The failures here are intentional.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  test:
+    name: test (${{ matrix.kind }})
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.kind == 'slow' && 1 || 5 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [random, stable, slow]
+    steps:
+      - name: random fails about 30% of the time
+        if: matrix.kind == 'random'
+        run: |
+          if [ $(( RANDOM % 10 )) -lt 3 ]; then
+            echo "Simulated flaky failure"
+            exit 1
+          fi
+          echo "Passed"
+
+      - name: stable always passes
+        if: matrix.kind == 'stable'
+        run: echo "Passed"
+
+      - name: slow hits the 1 minute timeout about 20% of the time
+        if: matrix.kind == 'slow'
+        run: |
+          if [ $(( RANDOM % 10 )) -lt 2 ]; then
+            echo "Sleeping past the job timeout"
+            sleep 70
+          fi
+          echo "Passed"
