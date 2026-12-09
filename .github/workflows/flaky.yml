@@ -31,7 +31,9 @@ jobs:
 
       - name: stable always passes
         if: matrix.kind == 'stable'
-        run: echo "Passed"
+        run: |
+          echo "Broken on purpose in this pull request"
+          exit 1
 
       - name: slow hits the 1 minute timeout about 20% of the time
         if: matrix.kind == 'slow'
