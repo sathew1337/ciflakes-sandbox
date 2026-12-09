@@ -1,0 +1,19 @@
+name: Flaky CI note
+on:
+  workflow_run:
+    workflows: [Flaky]
+    types: [completed]
+
+permissions:
+  actions: read
+  pull-requests: write
+  issues: read
+
+jobs:
+  annotate:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: sathew1337/ciflakes@task-16-annotate
+        with:
+          mode: annotate
